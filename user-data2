@@ -1,0 +1,13 @@
+#cloud-config
+users:
+  - name: ubuntu
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    groups: sudo
+    lock_passwd: false
+    passwd: $6$rounds=4096$w85GVdXv1bPMwA5t$O0MefG2mfDBy/kq0kNO5rB4JqZC9v2CUu1FrNMG48TLpnTRG92vKYc3eNkZayQjG6r7gPKH4Qq7iEbKtFll3u1
+    shell: /bin/bash
+ssh_pwauth: true
+chpasswd:
+  expire: False
+  list:
+    - ubuntu:ubuntu
