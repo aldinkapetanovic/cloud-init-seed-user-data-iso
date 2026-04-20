@@ -1,0 +1,50 @@
+#cloud-config
+
+hostname: fedora-cloud
+
+users:
+  - name: fedora
+    gecos: Fedora User
+    groups: [wheel]
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    shell: /bin/bash
+    lock_passwd: true
+    ssh_authorized_keys:
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMFEt7pV3tQ42nbuTxmqMrn0iPkz0nshqaSTKARAzNTD ak@blah
+
+# Disable password SSH login (Fedora default is often already secure, but enforce it)
+ssh_pwauth: false
+disable_root: true
+
+# Fedora uses dnf
+package_update: true
+package_upgrade: true
+
+packages:
+  - htop
+  - curl
+  - wget
+  - git
+  - cloud-utils-growpart
+  - dnf-automatic
+
+timezone: Europe/Sarajevo
+locale: en_US.UTF-8
+
+write_files:
+  - path: /etc/motd
+    content: |
+      This Fedora host was provisioned by cloud-init.
+      Managed by: me@blah.local
+    owner: root:root
+    permissions: "0644"
+
+runcmd:
+  # Grow partition (common for cloud images)
+  - [cloud-init-per, once, growpart, /usr/bin/growpart, /dev/sda, 1]
+  - [cloud-init-per, once, resizefs, /dev/sda1]
+
+  # Enable automatic updates (Fedora way)
+  - [systemctl, enable, --now, dnf-automatic.timer]
+
+final_message: "Fedora cloud-init finished successfully."

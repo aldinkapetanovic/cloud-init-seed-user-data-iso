@@ -4,19 +4,23 @@
 
 users:
   - name: ubuntu
-    gecos: Ubuntu Admin
+    gecos: Ubuntu
     sudo: ALL=(ALL) NOPASSWD:ALL
     groups: [sudo, adm]
     shell: /bin/bash
-    lock_passwd: true # prevent setting a usable local password
+    # lock_passwd: true # prevent setting a usable local password
     ssh_authorized_keys: # replace with your public key(s)
-      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQC... REPLACE_WITH_YOUR_PUBLIC_KEY
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMFEt7pV3tQ42nbuTxmqMrn0iPkz0nshqaSTKARAzNTD ak@blah
+chpasswd:
+  list: |
+    ubuntu:ubuntu
+  expire: false
 
 ssh_pwauth: false # disable SSH password auth (recommended)
 disable_root: true # disallow root SSH login
 
 package_update: true
-package_upgrade: true
+# package_upgrade: true
 packages:
   - htop
   - curl
@@ -32,7 +36,7 @@ write_files:
   - path: /etc/motd
     content: |
       This host was provisioned by cloud-init.
-      For changes, contact ops@example.com
+      For changes, contact me@blah.local
     owner: root:root
     permissions: "0644"
 
