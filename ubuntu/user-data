@@ -22,6 +22,7 @@ disable_root: true # disallow root SSH login
 package_update: true
 # package_upgrade: true
 packages:
+  - zsh
   - htop
   - curl
   - wget

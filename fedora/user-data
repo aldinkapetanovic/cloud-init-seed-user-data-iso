@@ -13,14 +13,20 @@ users:
       - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMFEt7pV3tQ42nbuTxmqMrn0iPkz0nshqaSTKARAzNTD ak@blah
 
 # Disable password SSH login (Fedora default is often already secure, but enforce it)
-ssh_pwauth: false
+ssh_pwauth: true
 disable_root: true
 
+chpasswd:
+  list: |
+    fedora:fedora
+  expire: false
+
 # Fedora uses dnf
-package_update: true
-package_upgrade: true
+package_update: false
+package_upgrade: false
 
 packages:
+  - zsh
   - htop
   - curl
   - wget
